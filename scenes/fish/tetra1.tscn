@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dqe2wtxqishfs"]
+
+[ext_resource type="Texture2D" uid="uid://bn6uh4himh8di" path="res://assets/Tetra.png" id="1_pvtrv"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w3vqm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_pvtrv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xe520"]
+radius = 3.0
+height = 8.0
+
+[node name="Tetra1" type="Area2D" unique_id=720741312]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=318430046]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_w3vqm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1623718313]
+position = Vector2(-1, 0.5)
+rotation = -1.5707964
+scale = Vector2(0.99999994, 1.0539507)
+shape = SubResource("CapsuleShape2D_xe520")
