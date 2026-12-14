@@ -13,7 +13,7 @@ layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=136577507]
 texture_filter = 1
-custom_minimum_size = Vector2(100, 100)
+custom_minimum_size = Vector2(80, 50)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5

@@ -1,55 +1,73 @@
 [gd_scene format=3 uid="uid://vovm5e61v8vk"]
 
-[ext_resource type="Texture2D" uid="uid://deuntq3dtlpm3" path="res://assets/spritesheet-double.png" id="1_qpvh6"]
-[ext_resource type="Script" uid="uid://wes6o2qqihti" path="res://scripts/shop_button.gd" id="2_4maxk"]
+[ext_resource type="Script" uid="uid://c6sh3ltaqrr3n" path="res://scripts/hud.gd" id="1_hxeqs"]
 [ext_resource type="PackedScene" uid="uid://du0idsfgcrkxp" path="res://scenes/menus/shop.tscn" id="2_sf33l"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1etfg"]
-atlas = ExtResource("1_qpvh6")
-region = Rect2(793.5065, 1171.6748, 77.10864, 93.68701)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nysna"]
-atlas = ExtResource("1_qpvh6")
-region = Rect2(674.6821, 1057.3397, 67.776794, 63.893677)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f6qnu"]
-atlas = ExtResource("1_qpvh6")
-region = Rect2(1032.5925, 1290.4424, 113.40796, 110.40015)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_k4w17"]
-atlas = ExtResource("1_qpvh6")
-region = Rect2(1028.9415, 1159.082, 118.49304, 115.22754)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_twldb"]
-atlas = SubResource("AtlasTexture_k4w17")
+[ext_resource type="Texture2D" uid="uid://d1sf2peubvefo" path="res://assets/ui/add_hover.png" id="ui_add_hover"]
+[ext_resource type="Texture2D" uid="uid://nx3ec6rmldvu" path="res://assets/ui/add_normal.png" id="ui_add_normal"]
+[ext_resource type="Texture2D" uid="uid://bs2f3a70sdw2w" path="res://assets/ui/add_pressed.png" id="ui_add_pressed"]
+[ext_resource type="Texture2D" uid="uid://hwcb3dql2b5b" path="res://assets/ui/coins_hover.png" id="ui_coins_hover"]
+[ext_resource type="Texture2D" uid="uid://7yuos2tnf0nb" path="res://assets/ui/coins_normal.png" id="ui_coins_normal"]
+[ext_resource type="Texture2D" uid="uid://bhy2atvybpuno" path="res://assets/ui/coins_pressed.png" id="ui_coins_pressed"]
+[ext_resource type="Texture2D" uid="uid://cga4p5vvqo2gs" path="res://assets/ui/shop_hover.png" id="ui_shop_hover"]
+[ext_resource type="Texture2D" uid="uid://i8jb8jegm617" path="res://assets/ui/shop_normal.png" id="ui_shop_normal"]
+[ext_resource type="Texture2D" uid="uid://cybnvflphuv6f" path="res://assets/ui/shop_pressed.png" id="ui_shop_pressed"]
 
 [node name="Hud" type="CanvasLayer" unique_id=600670233]
+script = ExtResource("1_hxeqs")
 
-[node name="Dollar" type="TextureButton" parent="." unique_id=1819013583]
-offset_left = 22.0
-offset_top = 118.0
-offset_right = 99.0
-offset_bottom = 211.0
-texture_normal = SubResource("AtlasTexture_1etfg")
-
-[node name="TextureButton2" type="TextureButton" parent="." unique_id=1003336326]
+[node name="black dim" type="ColorRect" parent="." unique_id=279455284]
+unique_name_in_owner = true
+visible = false
 texture_filter = 1
-offset_left = 22.0
-offset_top = 222.0
-offset_right = 89.0
-offset_bottom = 285.0
-texture_normal = SubResource("AtlasTexture_nysna")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6117647)
+metadata/_edit_use_anchors_ = true
 
-[node name="TextureButton" type="TextureButton" parent="." unique_id=1167377300]
-offset_left = 6.0
-offset_top = 4.0
-offset_right = 119.0
-offset_bottom = 114.0
-texture_normal = SubResource("AtlasTexture_f6qnu")
-texture_pressed = SubResource("AtlasTexture_twldb")
-texture_hover = SubResource("AtlasTexture_k4w17")
-script = ExtResource("2_4maxk")
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1774210282]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
 
-[node name="Shop" parent="." unique_id=718007020 instance=ExtResource("2_sf33l")]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1682190997]
+layout_mode = 2
+theme_override_constants/separation = 16
 
-[connection signal="pressed" from="TextureButton" to="TextureButton" method="_on_pressed"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1896980407]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TextureButton" type="TextureButton" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1167377300]
+layout_mode = 2
+texture_normal = ExtResource("ui_shop_normal")
+texture_pressed = ExtResource("ui_shop_pressed")
+texture_hover = ExtResource("ui_shop_hover")
+
+[node name="Dollar" type="TextureButton" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1819013583]
+layout_mode = 2
+texture_normal = ExtResource("ui_coins_normal")
+texture_pressed = ExtResource("ui_coins_pressed")
+texture_hover = ExtResource("ui_coins_hover")
+
+[node name="TextureButton2" type="TextureButton" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1003336326]
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("ui_add_normal")
+texture_pressed = ExtResource("ui_add_pressed")
+texture_hover = ExtResource("ui_add_hover")
+
+[node name="Shop" parent="MarginContainer/HBoxContainer" unique_id=718007020 instance=ExtResource("2_sf33l")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/TextureButton" to="." method="open_shop"]

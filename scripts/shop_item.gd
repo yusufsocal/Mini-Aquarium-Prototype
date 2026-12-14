@@ -11,5 +11,5 @@ extends PanelContainer
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	title.text = label
-	buy.text = str(price) + "coins"
+	buy.text = str(price) + " coins"
 	image.texture = icon
