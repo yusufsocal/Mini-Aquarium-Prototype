@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://o3y1n3qsvi28"]
+
+[ext_resource type="Script" uid="uid://cmn14bn4jtaxf" path="res://scripts/shop_item.gd" id="1_6pj7h"]
+
+[node name="ShopItem" type="PanelContainer" unique_id=1651379932]
+script = ExtResource("1_6pj7h")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1984700990]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=137407885]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=136577507]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1460979480]
+layout_mode = 2
+text = "x coins"

@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://c34j53obpvffv"]
 
 [ext_resource type="Texture2D" uid="uid://deuntq3dtlpm3" path="res://assets/spritesheet-double.png" id="1_pn2re"]
+[ext_resource type="PackedScene" uid="uid://vovm5e61v8vk" path="res://scenes/menus/HUD.tscn" id="2_q1so2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_134hh"]
 texture = ExtResource("1_pn2re")
@@ -128,3 +129,6 @@ tile_set = SubResource("TileSet_km26j")
 position = Vector2(18, -358)
 ignore_rotation = false
 zoom = Vector2(0.4, 0.4)
+
+[node name="Hud" parent="." unique_id=1369859038 instance=ExtResource("2_q1so2")]
+layer = 2

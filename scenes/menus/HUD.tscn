@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://vovm5e61v8vk"]
+
+[ext_resource type="Texture2D" uid="uid://deuntq3dtlpm3" path="res://assets/spritesheet-double.png" id="1_qpvh6"]
+[ext_resource type="Script" uid="uid://wes6o2qqihti" path="res://scripts/shop_button.gd" id="2_4maxk"]
+[ext_resource type="PackedScene" uid="uid://du0idsfgcrkxp" path="res://scenes/menus/shop.tscn" id="2_sf33l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1etfg"]
+atlas = ExtResource("1_qpvh6")
+region = Rect2(793.5065, 1171.6748, 77.10864, 93.68701)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nysna"]
+atlas = ExtResource("1_qpvh6")
+region = Rect2(674.6821, 1057.3397, 67.776794, 63.893677)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f6qnu"]
+atlas = ExtResource("1_qpvh6")
+region = Rect2(1032.5925, 1290.4424, 113.40796, 110.40015)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4w17"]
+atlas = ExtResource("1_qpvh6")
+region = Rect2(1028.9415, 1159.082, 118.49304, 115.22754)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_twldb"]
+atlas = SubResource("AtlasTexture_k4w17")
+
+[node name="Hud" type="CanvasLayer" unique_id=600670233]
+
+[node name="Dollar" type="TextureButton" parent="." unique_id=1819013583]
+offset_left = 22.0
+offset_top = 118.0
+offset_right = 99.0
+offset_bottom = 211.0
+texture_normal = SubResource("AtlasTexture_1etfg")
+
+[node name="TextureButton2" type="TextureButton" parent="." unique_id=1003336326]
+texture_filter = 1
+offset_left = 22.0
+offset_top = 222.0
+offset_right = 89.0
+offset_bottom = 285.0
+texture_normal = SubResource("AtlasTexture_nysna")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1167377300]
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 119.0
+offset_bottom = 114.0
+texture_normal = SubResource("AtlasTexture_f6qnu")
+texture_pressed = SubResource("AtlasTexture_twldb")
+texture_hover = SubResource("AtlasTexture_k4w17")
+script = ExtResource("2_4maxk")
+
+[node name="Shop" parent="." unique_id=718007020 instance=ExtResource("2_sf33l")]
+
+[connection signal="pressed" from="TextureButton" to="TextureButton" method="_on_pressed"]
