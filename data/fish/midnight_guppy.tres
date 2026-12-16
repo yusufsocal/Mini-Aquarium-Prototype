@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FishData" format=3 uid="uid://ib586rp4i0nv"]
+
+[ext_resource type="Script" uid="uid://by5wntncktl0q" path="res://scripts/fish_data.gd" id="1_fyajq"]
+[ext_resource type="Texture2D" uid="uid://dgjlcdqv71tai" path="res://assets/Guppy4.png" id="1_o2e7c"]
+
+[resource]
+script = ExtResource("1_fyajq")
+price = 20
+icon = ExtResource("1_o2e7c")
+display_name = "Midnight G"
+metadata/_custom_type_script = "uid://by5wntncktl0q"

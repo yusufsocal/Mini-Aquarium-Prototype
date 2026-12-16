@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bwdd4hjs7dkt2"]
+
+[ext_resource type="Script" uid="uid://sx2yqcrdpayw" path="res://scripts/fish.gd" id="1_n6yr6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8g0i4"]
+
+[node name="Fish" type="Area2D" unique_id=1169933082]
+script = ExtResource("1_n6yr6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=856754044]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1027555967]
+shape = SubResource("RectangleShape2D_8g0i4")

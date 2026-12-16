@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Texture2D" uid="uid://bff514mo88m6x" path="res://assets/Axolotl2.png" id="1_icon"]
+[ext_resource type="Script" uid="uid://by5wntncktl0q" path="res://scripts/fish_data.gd" id="2_script"]
+
+[resource]
+script = ExtResource("2_script")
+price = 250
+icon = ExtResource("1_icon")
+display_name = "Blue Axolotl"
+metadata/_custom_type_script = "uid://by5wntncktl0q"

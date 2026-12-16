@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bccaw7xur3loc"]
+
+[ext_resource type="Script" uid="uid://c5jhu7kr882i7" path="res://scripts/placer.gd" id="1_g875r"]
+
+[node name="Placer" type="Node2D" unique_id=326299323]
+script = ExtResource("1_g875r")
+
+[node name="Ghost" type="Sprite2D" parent="." unique_id=1179585724]
+modulate = Color(1, 1, 1, 0.4509804)
+scale = Vector2(4, 4)

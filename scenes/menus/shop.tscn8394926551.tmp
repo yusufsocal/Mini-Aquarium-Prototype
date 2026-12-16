@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://du0idsfgcrkxp"]
+
+[ext_resource type="PackedScene" uid="uid://o3y1n3qsvi28" path="res://scenes/menus/shop_item.tscn" id="1_dxyae"]
+[ext_resource type="Script" uid="uid://bawahnj6v5il0" path="res://scripts/shop.gd" id="5_shopgd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0st1p"]
+bg_color = Color(0.9607843, 0.9019608, 0.78431374, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.23137255, 0.16470589, 0.16470589, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+anti_aliasing = false
+
+[node name="shop" type="PanelContainer" unique_id=1848378171]
+offset_left = 40.0
+offset_top = 30.0
+offset_right = 600.0
+offset_bottom = 330.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0st1p")
+script = ExtResource("5_shopgd")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=484263582]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1243200211]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1087895815]
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "SHOP"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1475942841]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=768166306]
+layout_mode = 2
+columns = 6
+
+[node name="item1" parent="MarginContainer/VBoxContainer/ScrollContainer/GridContainer" unique_id=1651379932 instance=ExtResource("1_dxyae")]
+layout_mode = 2
+
+[node name="item2" parent="MarginContainer/VBoxContainer/ScrollContainer/GridContainer" unique_id=915378243 instance=ExtResource("1_dxyae")]
+layout_mode = 2
+
+[node name="item3" parent="MarginContainer/VBoxContainer/ScrollContainer/GridContainer" unique_id=1240371226 instance=ExtResource("1_dxyae")]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1183507207]
+texture_filter = 2
+layout_mode = 2
+text = "Close"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Button" to="." method="_on_close_button_pressed"]

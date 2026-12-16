@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FishData" format=3 uid="uid://ckbuc73hy784f"]
+
+[ext_resource type="Texture2D" uid="uid://ds5pqhx42must" path="res://assets/Guppy2.png" id="1_qt87s"]
+[ext_resource type="Script" uid="uid://by5wntncktl0q" path="res://scripts/fish_data.gd" id="2_8o0gg"]
+
+[resource]
+script = ExtResource("2_8o0gg")
+price = 10
+icon = ExtResource("1_qt87s")
+display_name = "Ruby Guppy"
+metadata/_custom_type_script = "uid://by5wntncktl0q"

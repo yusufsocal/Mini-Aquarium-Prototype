@@ -1,23 +1,105 @@
 [gd_scene format=3 uid="uid://o3y1n3qsvi28"]
 
 [ext_resource type="Script" uid="uid://cmn14bn4jtaxf" path="res://scripts/shop_item.gd" id="1_6pj7h"]
+[ext_resource type="Texture2D" uid="uid://c50w8u6nd4upf" path="res://assets/ui/slot.png" id="2_slot"]
+[ext_resource type="Texture2D" uid="uid://borxsjkbafkbe" path="res://assets/ui/coin.png" id="3_coin"]
 
-[node name="ShopItem" type="PanelContainer" unique_id=1651379932]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_slot"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("2_slot")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+
+[node name="ShopItem" type="PanelContainer" unique_id=617024783]
+custom_minimum_size = Vector2(80, 80)
+focus_mode = 1
+mouse_default_cursor_shape = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_slot")
 script = ExtResource("1_6pj7h")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1984700990]
+[node name="Content" type="Control" parent="." unique_id=1095203972]
 layout_mode = 2
+mouse_filter = 2
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=137407885]
-layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=136577507]
-texture_filter = 1
-custom_minimum_size = Vector2(80, 50)
-layout_mode = 2
+[node name="Shadow" type="TextureRect" parent="Content" unique_id=581023790]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 0.28)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -22.0
+offset_right = 24.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Button" type="Button" parent="VBoxContainer" unique_id=1460979480]
+[node name="Icon" type="TextureRect" parent="Content" unique_id=1788635424]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Content" unique_id=1979186244]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 16.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.23137255, 0.16470589, 0.16470589, 1)
+theme_override_font_sizes/font_size = 16
+text = "Name"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="Price" type="HBoxContainer" parent="Content" unique_id=68521992]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_top = -14.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 2
+
+[node name="CoinIcon" type="TextureRect" parent="Content/Price" unique_id=454684035]
 layout_mode = 2
-text = "x coins"
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_coin")
+
+[node name="Amount" type="Label" parent="Content/Price" unique_id=1397384300]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.16470589, 0.16470589, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"

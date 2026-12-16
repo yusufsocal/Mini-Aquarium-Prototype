@@ -2,12 +2,8 @@
 
 [ext_resource type="Script" uid="uid://c6sh3ltaqrr3n" path="res://scripts/hud.gd" id="1_hxeqs"]
 [ext_resource type="PackedScene" uid="uid://du0idsfgcrkxp" path="res://scenes/menus/shop.tscn" id="2_sf33l"]
-[ext_resource type="Texture2D" uid="uid://d1sf2peubvefo" path="res://assets/ui/add_hover.png" id="ui_add_hover"]
-[ext_resource type="Texture2D" uid="uid://nx3ec6rmldvu" path="res://assets/ui/add_normal.png" id="ui_add_normal"]
-[ext_resource type="Texture2D" uid="uid://bs2f3a70sdw2w" path="res://assets/ui/add_pressed.png" id="ui_add_pressed"]
-[ext_resource type="Texture2D" uid="uid://hwcb3dql2b5b" path="res://assets/ui/coins_hover.png" id="ui_coins_hover"]
-[ext_resource type="Texture2D" uid="uid://7yuos2tnf0nb" path="res://assets/ui/coins_normal.png" id="ui_coins_normal"]
-[ext_resource type="Texture2D" uid="uid://bhy2atvybpuno" path="res://assets/ui/coins_pressed.png" id="ui_coins_pressed"]
+[ext_resource type="Texture2D" uid="uid://borxsjkbafkbe" path="res://assets/ui/coin.png" id="ui_coin"]
+[ext_resource type="Texture2D" uid="uid://qcp48ipmti25" path="res://assets/ui/gem.png" id="ui_gem"]
 [ext_resource type="Texture2D" uid="uid://cga4p5vvqo2gs" path="res://assets/ui/shop_hover.png" id="ui_shop_hover"]
 [ext_resource type="Texture2D" uid="uid://i8jb8jegm617" path="res://assets/ui/shop_normal.png" id="ui_shop_normal"]
 [ext_resource type="Texture2D" uid="uid://cybnvflphuv6f" path="res://assets/ui/shop_pressed.png" id="ui_shop_pressed"]
@@ -17,22 +13,24 @@ script = ExtResource("1_hxeqs")
 
 [node name="black dim" type="ColorRect" parent="." unique_id=279455284]
 unique_name_in_owner = true
-visible = false
 texture_filter = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_mode = 1
 color = Color(0, 0, 0, 0.6117647)
 metadata/_edit_use_anchors_ = true
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1774210282]
+custom_minimum_size = Vector2(50, 0)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
@@ -40,10 +38,13 @@ theme_override_constants/margin_bottom = 16
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1682190997]
 layout_mode = 2
-theme_override_constants/separation = 16
+mouse_filter = 2
+theme_override_constants/separation = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1896980407]
+custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 4
 
 [node name="TextureButton" type="TextureButton" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1167377300]
@@ -52,22 +53,40 @@ texture_normal = ExtResource("ui_shop_normal")
 texture_pressed = ExtResource("ui_shop_pressed")
 texture_hover = ExtResource("ui_shop_hover")
 
-[node name="Dollar" type="TextureButton" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1819013583]
+[node name="CoinRow" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=805470334]
 layout_mode = 2
-texture_normal = ExtResource("ui_coins_normal")
-texture_pressed = ExtResource("ui_coins_pressed")
-texture_hover = ExtResource("ui_coins_hover")
+theme_override_constants/separation = 4
 
-[node name="TextureButton2" type="TextureButton" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1003336326]
-texture_filter = 1
+[node name="CoinIcon" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/CoinRow" unique_id=375431403]
 layout_mode = 2
-texture_normal = ExtResource("ui_add_normal")
-texture_pressed = ExtResource("ui_add_pressed")
-texture_hover = ExtResource("ui_add_hover")
+size_flags_vertical = 4
+texture = ExtResource("ui_coin")
+
+[node name="CoinLabel" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/CoinRow" unique_id=1027879201]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.16470589, 0.16470589, 1)
+text = "10"
+
+[node name="GemRow" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1867692815]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="GemIcon" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/GemRow" unique_id=1479039581]
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("ui_gem")
+
+[node name="GemLabel" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/GemRow" unique_id=935154930]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.16470589, 0.16470589, 1)
+text = "0"
 
 [node name="Shop" parent="MarginContainer/HBoxContainer" unique_id=718007020 instance=ExtResource("2_sf33l")]
 unique_name_in_owner = true
+visible = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/TextureButton" to="." method="open_shop"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/TextureButton" to="." method="shop_pressed"]

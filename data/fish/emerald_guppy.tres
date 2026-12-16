@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FishData" format=3 uid="uid://cvg0obyi4mjjv"]
+
+[ext_resource type="Texture2D" uid="uid://d0l3em0hi1bjs" path="res://assets/Guppy3.png" id="1_6ffp5"]
+[ext_resource type="Script" uid="uid://by5wntncktl0q" path="res://scripts/fish_data.gd" id="1_64dsa"]
+
+[resource]
+script = ExtResource("1_64dsa")
+price = 15
+icon = ExtResource("1_6ffp5")
+display_name = "Emerald Guppy"
+metadata/_custom_type_script = "uid://by5wntncktl0q"

@@ -1,10 +1,46 @@
 [gd_scene format=3 uid="uid://du0idsfgcrkxp"]
 
-[ext_resource type="PackedScene" uid="uid://o3y1n3qsvi28" path="res://scenes/menus/shop_item.tscn" id="1_dxyae"]
-[ext_resource type="Texture2D" uid="uid://ds5pqhx42must" path="res://assets/Guppy2.png" id="2_awhd1"]
-[ext_resource type="Texture2D" uid="uid://d0l3em0hi1bjs" path="res://assets/Guppy3.png" id="3_0tncc"]
-[ext_resource type="Texture2D" uid="uid://dgjlcdqv71tai" path="res://assets/Guppy4.png" id="4_lr2rd"]
+[ext_resource type="Texture2D" uid="uid://cuf4jjm00sqgy" path="res://assets/ui/scroll_grabber.png" id="1_p6j4a"]
+[ext_resource type="Texture2D" uid="uid://cwx5rok37iwea" path="res://assets/ui/field_normal.png" id="2_d4ipy"]
+[ext_resource type="Texture2D" uid="uid://b68iti0gpu7mt" path="res://assets/ui/scroll_grabber_hover.png" id="2_tqrtc"]
+[ext_resource type="Texture2D" uid="uid://dsaxnb27e1x6t" path="res://assets/ui/field_focus.png" id="3_awhd1"]
+[ext_resource type="Texture2D" uid="uid://dnkrltd4nerri" path="res://assets/ui/scroll_track.png" id="3_op5ld"]
+[ext_resource type="Texture2D" uid="uid://c0h81ge7n406o" path="res://assets/ui/search_icon.png" id="4_awhd1"]
 [ext_resource type="Script" uid="uid://bawahnj6v5il0" path="res://scripts/shop.gd" id="5_shopgd"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tnbjl"]
+texture = ExtResource("1_p6j4a")
+texture_margin_left = 2.0
+texture_margin_top = 3.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_224d1"]
+texture = ExtResource("2_tqrtc")
+texture_margin_left = 2.0
+texture_margin_top = 3.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rd5mo"]
+texture = ExtResource("2_tqrtc")
+texture_margin_left = 2.0
+texture_margin_top = 3.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8r60w"]
+texture = ExtResource("3_op5ld")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="Theme" id="Theme_w27lc"]
+VScrollBar/styles/grabber = SubResource("StyleBoxTexture_tnbjl")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_224d1")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_rd5mo")
+VScrollBar/styles/scroll = SubResource("StyleBoxTexture_8r60w")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0st1p"]
 bg_color = Color(0.9607843, 0.9019608, 0.78431374, 1)
@@ -19,16 +55,41 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 anti_aliasing = false
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dxyae"]
+load_path = "res://.godot/imported/close_x.png-a89c5a72bdc1c55407dfe3a1b96b1e9f.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_057h8"]
+texture = ExtResource("2_d4ipy")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d4ipy"]
+texture = ExtResource("3_awhd1")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
 [node name="shop" type="PanelContainer" unique_id=1848378171]
+visible = false
 offset_left = 40.0
 offset_top = 30.0
 offset_right = 600.0
 offset_bottom = 330.0
+focus_mode = 1
+theme = SubResource("Theme_w27lc")
 theme_override_styles/panel = SubResource("StyleBoxFlat_0st1p")
 script = ExtResource("5_shopgd")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=484263582]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
@@ -36,42 +97,47 @@ theme_override_constants/margin_bottom = 16
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1243200211]
 layout_mode = 2
+mouse_filter = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1087895815]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1002657234]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1087895815]
 texture_filter = 1
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
 text = "SHOP"
+
+[node name="Button" type="TextureButton" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=923654930]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture_normal = SubResource("CompressedTexture2D_dxyae")
+stretch_mode = 3
+
+[node name="Search" type="LineEdit" parent="MarginContainer/VBoxContainer" unique_id=1415012290]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.16470589, 0.16470589, 1)
+theme_override_colors/caret_color = Color(0.23137255, 0.16470589, 0.16470589, 1)
+theme_override_colors/selection_color = Color(0.23137255, 0.16470589, 0.16470589, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_057h8")
+theme_override_styles/focus = SubResource("StyleBoxTexture_d4ipy")
+right_icon = ExtResource("4_awhd1")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1475942841]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="GridContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=768166306]
+[node name="ShopGrid" type="GridContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=768166306]
+unique_name_in_owner = true
 layout_mode = 2
 columns = 6
 
-[node name="item1" parent="MarginContainer/VBoxContainer/ScrollContainer/GridContainer" unique_id=1651379932 instance=ExtResource("1_dxyae")]
-layout_mode = 2
-label = "guppy2"
-price = 50
-icon = ExtResource("2_awhd1")
-
-[node name="item2" parent="MarginContainer/VBoxContainer/ScrollContainer/GridContainer" unique_id=915378243 instance=ExtResource("1_dxyae")]
-layout_mode = 2
-label = "guppy3"
-price = 100
-icon = ExtResource("3_0tncc")
-
-[node name="item3" parent="MarginContainer/VBoxContainer/ScrollContainer/GridContainer" unique_id=1240371226 instance=ExtResource("1_dxyae")]
-layout_mode = 2
-label = "guppy4"
-price = 150
-icon = ExtResource("4_lr2rd")
-
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1183507207]
-texture_filter = 2
-layout_mode = 2
-text = "Close"
-
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Button" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Button" to="." method="_on_close_button_pressed"]
+[connection signal="editing_toggled" from="MarginContainer/VBoxContainer/Search" to="." method="_on_line_edit_editing_toggled"]
+[connection signal="text_changed" from="MarginContainer/VBoxContainer/Search" to="." method="_on_line_edit_text_changed"]
