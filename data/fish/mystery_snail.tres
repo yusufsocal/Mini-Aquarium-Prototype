@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="FishData" format=3]
+[gd_resource type="Resource" script_class="FishData" format=3 uid="uid://bir7to8cbeuwm"]
 
 [ext_resource type="Texture2D" uid="uid://o6ad1wtw6hgs" path="res://assets/snail_wEyes.png" id="1_icon"]
 [ext_resource type="Script" uid="uid://by5wntncktl0q" path="res://scripts/fish_data.gd" id="2_script"]
@@ -8,4 +8,5 @@ script = ExtResource("2_script")
 price = 35
 icon = ExtResource("1_icon")
 display_name = "Mystery Snail"
+speed = 15.0
 metadata/_custom_type_script = "uid://by5wntncktl0q"

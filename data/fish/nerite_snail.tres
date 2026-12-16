@@ -8,4 +8,5 @@ script = ExtResource("2_script")
 price = 25
 icon = ExtResource("1_icon")
 display_name = "Nerite Snail"
+speed = 12.0
 metadata/_custom_type_script = "uid://by5wntncktl0q"

@@ -8,4 +8,5 @@ script = ExtResource("2_script")
 price = 250
 icon = ExtResource("1_icon")
 display_name = "Blue Axolotl"
+speed = 30.0
 metadata/_custom_type_script = "uid://by5wntncktl0q"

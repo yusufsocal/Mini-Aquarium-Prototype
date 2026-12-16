@@ -77,7 +77,6 @@ texture_margin_right = 4.0
 texture_margin_bottom = 4.0
 
 [node name="shop" type="PanelContainer" unique_id=1848378171]
-visible = false
 offset_left = 40.0
 offset_top = 30.0
 offset_right = 600.0
@@ -136,7 +135,7 @@ size_flags_vertical = 3
 [node name="ShopGrid" type="GridContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=768166306]
 unique_name_in_owner = true
 layout_mode = 2
-columns = 6
+columns = 5
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Button" to="." method="_on_close_button_pressed"]
 [connection signal="editing_toggled" from="MarginContainer/VBoxContainer/Search" to="." method="_on_line_edit_editing_toggled"]

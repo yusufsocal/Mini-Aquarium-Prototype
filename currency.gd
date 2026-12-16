@@ -3,7 +3,7 @@ extends Node
 signal coins_changed(new_amount)
 signal gems_changed(new_amount)
 
-var coins: int = 20
+var coins: int = 2000
 
 var gems: int = 0
 

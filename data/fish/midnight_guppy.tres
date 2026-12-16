@@ -8,4 +8,6 @@ script = ExtResource("1_fyajq")
 price = 20
 icon = ExtResource("1_o2e7c")
 display_name = "Midnight G"
+speed = 100.0
+schools = true
 metadata/_custom_type_script = "uid://by5wntncktl0q"

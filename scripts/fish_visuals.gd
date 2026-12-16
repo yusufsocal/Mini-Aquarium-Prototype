@@ -1,0 +1,66 @@
+extends Sprite2D
+
+## all the looks of the fish: turning around, bobbing and tilting
+## only reads velocity/data from the fish, never moves the fish itself
+
+## sprite scale
+const SIZE = 4
+## how fast the fish turns around (scale units per second)
+const TURN_SPEED = 25
+## how many times per second-ish the fish bobs (radians per second)
+const BOB_FREQ = 6.0
+## how far the sprite bobs (pixels) at full speed
+const BOB_AMOUNT = 6.0
+## max nose up/down tilt in radians (0.35 = about 20 degrees)
+const MAX_TILT = 0.35
+## how fast the tilt follows the movement
+const TILT_SPEED = 4.0
+
+## the scale.x the fish is turning toward (SIZE = facing left, -SIZE = facing right)
+var facing: float = SIZE
+## time counter that drives the bob wave
+var time := 0.0
+## random start point of the wave so fish don't bob in sync
+var phase := 0.0
+
+## the fish this sprite belongs to
+@onready var fish = get_parent()
+
+
+func _ready() -> void:
+	scale = Vector2(SIZE, SIZE)
+	phase = randf() * TAU
+
+## runs after the fish's _process (parents go first), so velocity is already updated
+func _process(delta: float) -> void:
+	turn(delta)
+	animate(delta)
+
+
+## squashes scale.x toward SIZE or -SIZE so the fish looks like it turns around
+func turn(delta):
+	## only pick a new side when clearly moving left or right (no flicker when going straight up/down)
+	if fish.velocity.x < -5:
+		facing = SIZE
+	elif fish.velocity.x > 5:
+		facing = -SIZE
+	
+	scale.x = move_toward(scale.x, facing, TURN_SPEED * delta)
+
+
+## bob and tilt, only moves/rotates the sprite, never the fish itself
+func animate(delta):
+	time += delta
+	var velocity: Vector2 = fish.velocity
+	
+	## 0 when still, 1 at full speed, so fast fish wobble more
+	var speed_ratio = clamp(velocity.length() / fish.data.speed, 0.0, 1.0)
+	
+	## bob sideways to the movement: up/down when swimming sideways, left/right when swimming up/down
+	var side = velocity.normalized().orthogonal()
+	position = side * sin(time * BOB_FREQ + phase) * BOB_AMOUNT * speed_ratio
+	
+	## tilt nose toward where it swims; sign flips depending on which way the fish faces
+	var face_sign = 1.0 if facing < 0 else -1.0
+	var target_tilt = clamp(velocity.y / fish.data.speed, -1.0, 1.0) * MAX_TILT * face_sign
+	rotation = lerp_angle(rotation, target_tilt, TILT_SPEED * delta)

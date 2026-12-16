@@ -8,4 +8,6 @@ script = ExtResource("2_script")
 price = 10
 icon = ExtResource("1_icon")
 display_name = "Gold Guppy"
+speed = 100.0
+schools = true
 metadata/_custom_type_script = "uid://by5wntncktl0q"

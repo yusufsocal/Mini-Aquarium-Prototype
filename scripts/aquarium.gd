@@ -5,6 +5,7 @@ extends Node2D
 @onready var fish_container = $Fish
 @onready var placer = $Placer
 @onready var hud = $Hud
+@onready var water = $ReferenceRect
 
 const FISH = preload("res://scenes/fish.tscn")
 
@@ -18,5 +19,6 @@ func on_item_placed(data, pos):
 		var new_fish = FISH.instantiate()
 		new_fish.data = data
 		new_fish.position = pos
+		new_fish.water = Rect2(water.position, water.size)
 		fish_container.add_child(new_fish)
 		Currency.spend_coins(data.price)

@@ -16,7 +16,7 @@ texture_margin_right = 6.0
 texture_margin_bottom = 6.0
 
 [node name="ShopItem" type="PanelContainer" unique_id=617024783]
-custom_minimum_size = Vector2(80, 80)
+custom_minimum_size = Vector2(99, 80)
 focus_mode = 1
 mouse_default_cursor_shape = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_slot")
