@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c6sh3ltaqrr3n" path="res://scripts/hud.gd" id="1_hxeqs"]
 [ext_resource type="PackedScene" uid="uid://du0idsfgcrkxp" path="res://scenes/menus/shop.tscn" id="2_sf33l"]
+[ext_resource type="PackedScene" uid="uid://bm2amdptl7q5u" path="res://scenes/menus/fish_ui.tscn" id="8_2l2gs"]
 [ext_resource type="Texture2D" uid="uid://borxsjkbafkbe" path="res://assets/ui/coin.png" id="ui_coin"]
 [ext_resource type="Texture2D" uid="uid://qcp48ipmti25" path="res://assets/ui/gem.png" id="ui_gem"]
 [ext_resource type="Texture2D" uid="uid://cga4p5vvqo2gs" path="res://assets/ui/shop_hover.png" id="ui_shop_hover"]
@@ -34,12 +35,11 @@ offset_top = 8.0
 offset_right = -8.0
 offset_bottom = 100.0
 grow_horizontal = 0
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.96, 0.9, 0.78, 1)
 theme_override_colors/font_outline_color = Color(0.23137255, 0.16470589, 0.16470589, 1)
 theme_override_constants/outline_size = 4
-horizontal_alignment = 2
 text = "test keys"
+horizontal_alignment = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1774210282]
 custom_minimum_size = Vector2(50, 0)
@@ -106,5 +106,8 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="FishUI" parent="." unique_id=697297491 instance=ExtResource("8_2l2gs")]
+unique_name_in_owner = true
 
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/TextureButton" to="." method="shop_pressed"]

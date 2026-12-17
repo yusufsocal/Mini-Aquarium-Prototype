@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cvmwlfpkikvge" path="res://scripts/popup.gd" id="1_5yl2h"]
 
 [node name="Popup" type="Label" unique_id=184292088]
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 32
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
 text = "+1"
 script = ExtResource("1_5yl2h")

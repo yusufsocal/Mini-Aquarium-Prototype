@@ -5,7 +5,7 @@ class_name FishData
 @export var price: int
 @export var icon: Texture2D
 @export var display_name: String
-@export var speed: float = 100.0
+@export var speed: float = 50.0
 ## speed multiplier when dashing at food/coins up close
 @export var dash_mult: float = 2.5
 ## where the mouth is, in sprite pixels from the sprite's center, with the fish facing left

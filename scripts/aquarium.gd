@@ -33,6 +33,9 @@ func spawn_fish(data: FishData, pos: Vector2):
 	new_fish.water = Rect2(water.position, water.size)
 	fish_container.add_child(new_fish)
 	new_fish.coin_dropped.connect(on_coin_dropped)
+	new_fish.clicked.connect(hud.show_fish_ui)
+	new_fish.hovered.connect(hud.preview_fish_ui)
+	new_fish.unhovered.connect(hud.end_fish_preview)
 
 
 ## TEMPORARY for testing: F drops food, G drops a coin at the mouse, T fills the tank with test schools
@@ -64,9 +67,10 @@ func spawn_coin(pos: Vector2, value: int = 1):
 
 ## called when a fish drops a coin
 func on_coin_dropped(value: int):
-	var area = Rect2(water.position, water.size).grow(-60)
+	var area = Rect2(water.position, water.size).grow(-30)
 	var point = Vector2(randf_range(area.position.x, area.end.x), randf_range(area.position.y, area.end.y))
 	spawn_coin(point, value)
+
 
 ## TEMPORARY for testing: spawns 3 random schooling species, 2-5 fish each, grouped near a random spot. free, no coins spent
 func test_fill():
@@ -80,8 +84,8 @@ func test_fill():
 				schoolers.append(data)
 	schoolers.shuffle()
 	
-	var area = Rect2(water.position, water.size).grow(-80)
+	var area = Rect2(water.position, water.size).grow(-40)
 	for data in schoolers.slice(0, 3):
 		var spot = Vector2(randf_range(area.position.x, area.end.x), randf_range(area.position.y, area.end.y))
 		for i in randi_range(2, 5):
-			spawn_fish(data, spot + Vector2(randf_range(-40, 40), randf_range(-40, 40)))
+			spawn_fish(data, spot + Vector2(randf_range(-20, 20), randf_range(-20, 20)))

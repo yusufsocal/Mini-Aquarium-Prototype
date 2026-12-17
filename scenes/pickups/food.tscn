@@ -6,8 +6,8 @@
 
 [node name="Food" unique_id=683798073 groups=["food"] instance=ExtResource("1_6pwda")]
 script = ExtResource("3_food")
-sink_speed = 40.0
+sink_speed = 20.0
 
 [node name="Sprite2D" parent="." index="0" unique_id=981074639]
-scale = Vector2(4, 4)
+scale = Vector2(2, 2)
 texture = ExtResource("2_is5vn")

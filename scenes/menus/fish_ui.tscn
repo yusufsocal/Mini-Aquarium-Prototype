@@ -1,0 +1,222 @@
+[gd_scene format=3 uid="uid://bm2amdptl7q5u"]
+
+[ext_resource type="Script" uid="uid://copfi36gjet3d" path="res://scripts/fish_ui.gd" id="1_5yf52"]
+[ext_resource type="Texture2D" uid="uid://c50w8u6nd4upf" path="res://assets/ui/slot.png" id="1_7mpnm"]
+[ext_resource type="Texture2D" uid="uid://borxsjkbafkbe" path="res://assets/ui/coin.png" id="2_coin"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_barbg"]
+bg_color = Color(0.23137255, 0.16470589, 0.16470589, 0.2)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.23137255, 0.16470589, 0.16470589, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_barfill"]
+bg_color = Color(0.45, 0.68, 0.35, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.23137255, 0.16470589, 0.16470589, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_sep"]
+color = Color(0.23137255, 0.16470589, 0.16470589, 0.3)
+thickness = 2
+vertical = true
+
+[sub_resource type="Theme" id="Theme_fishui"]
+Label/colors/font_color = Color(0.23137255, 0.16470589, 0.16470589, 1)
+ProgressBar/styles/background = SubResource("StyleBoxFlat_barbg")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_barfill")
+VSeparator/constants/separation = 2
+VSeparator/styles/separator = SubResource("StyleBoxLine_sep")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fishui"]
+bg_color = Color(0.9607843, 0.9019608, 0.78431374, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.23137255, 0.16470589, 0.16470589, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+anti_aliasing = false
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_camframe"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("1_7mpnm")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+
+[node name="FishUI" type="PanelContainer" unique_id=697297491]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -64.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_fishui")
+theme_override_styles/panel = SubResource("StyleBoxFlat_fishui")
+script = ExtResource("1_5yf52")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=235718877]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 4
+
+[node name="HBox" type="HBoxContainer" parent="Margin" unique_id=238725891]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CameraFrame" type="PanelContainer" parent="Margin/HBox" unique_id=792940327]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_camframe")
+
+[node name="FishCamView" type="SubViewportContainer" parent="Margin/HBox/CameraFrame" unique_id=172933096]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+stretch = true
+
+[node name="FishViewport" type="SubViewport" parent="Margin/HBox/CameraFrame/FishCamView" unique_id=988370384]
+unique_name_in_owner = true
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(36, 36)
+render_target_update_mode = 4
+
+[node name="FishCam" type="Camera2D" parent="Margin/HBox/CameraFrame/FishCamView/FishViewport" unique_id=1844742196]
+unique_name_in_owner = true
+zoom = Vector2(0.5, 0.5)
+
+[node name="NameCol" type="VBoxContainer" parent="Margin/HBox" unique_id=1700007920]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="FishName" type="Label" parent="Margin/HBox/NameCol" unique_id=1111175316]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Neon Tetra"
+
+[node name="Rarity" type="Label" parent="Margin/HBox/NameCol" unique_id=728213867]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.54, 0.42, 0.36, 1)
+text = "Common"
+
+[node name="Sep1" type="VSeparator" parent="Margin/HBox" unique_id=1700015839]
+layout_mode = 2
+
+[node name="HungerCol" type="VBoxContainer" parent="Margin/HBox" unique_id=1700023758]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="Margin/HBox/HungerCol" unique_id=1700031677]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.54, 0.42, 0.36, 1)
+text = "Hunger"
+
+[node name="HungerBar" type="ProgressBar" parent="Margin/HBox/HungerCol" unique_id=1104577260]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+size_flags_vertical = 4
+value = 64.0
+show_percentage = false
+
+[node name="Sep2" type="VSeparator" parent="Margin/HBox" unique_id=1700039596]
+layout_mode = 2
+
+[node name="CoinCol" type="VBoxContainer" parent="Margin/HBox" unique_id=1700047515]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="Margin/HBox/CoinCol" unique_id=1700055434]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.54, 0.42, 0.36, 1)
+text = "Next coin"
+
+[node name="CoinTimer" type="Label" parent="Margin/HBox/CoinCol" unique_id=496289937]
+unique_name_in_owner = true
+layout_mode = 2
+text = "12s"
+
+[node name="Sep3" type="VSeparator" parent="Margin/HBox" unique_id=1700063353]
+layout_mode = 2
+
+[node name="ValueCol" type="VBoxContainer" parent="Margin/HBox" unique_id=1700071272]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="Margin/HBox/ValueCol" unique_id=1700079191]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.54, 0.42, 0.36, 1)
+text = "Coin value"
+
+[node name="ValueRow" type="HBoxContainer" parent="Margin/HBox/ValueCol" unique_id=1700087110]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="CoinIcon" type="TextureRect" parent="Margin/HBox/ValueCol/ValueRow" unique_id=1700095029]
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_coin")
+stretch_mode = 3
+
+[node name="CoinValue" type="Label" parent="Margin/HBox/ValueCol/ValueRow" unique_id=2088772703]
+unique_name_in_owner = true
+layout_mode = 2
+text = "2"
+
+[node name="Sep4" type="VSeparator" parent="Margin/HBox" unique_id=1700102948]
+layout_mode = 2
+
+[node name="School" type="VBoxContainer" parent="Margin/HBox" unique_id=1700110867]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="Margin/HBox/School" unique_id=1700118786]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.54, 0.42, 0.36, 1)
+text = "School"
+
+[node name="SchoolRow" type="HBoxContainer" parent="Margin/HBox/School" unique_id=1700126705]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SchoolLabel" type="Label" parent="Margin/HBox/School/SchoolRow" unique_id=2095352697]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "5 fish"
+
+[node name="SchoolIcons" type="HFlowContainer" parent="Margin/HBox/School/SchoolRow" unique_id=1995821199]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3

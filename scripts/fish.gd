@@ -1,26 +1,30 @@
 extends Area2D
 
 signal coin_dropped(value)
+signal clicked(fish)
+## mouse moved onto / off this fish (for the hover preview of the info panel)
+signal hovered(fish)
+signal unhovered(fish)
 
 ## to slow down when you are near dest
-const SLOW_RADIUS = 80
-const ACCEL = 250
+const SLOW_RADIUS = 40
+const ACCEL = 125
 ## check how close you are to other mates in same school
-const SEP_RADIUS = 50
+const SEP_RADIUS = 25
 ## how close you are to the leader
-const FOLLOW_RADIUS = 100
+const FOLLOW_RADIUS = 50
 ## max distance up or down a new dest can be from the fish
-const MAX_Y_CHANGE = 200.0
+const MAX_Y_CHANGE = 100.0
 ## radius for checking food and coins
-const DETECT_RADIUS = 150
+const DETECT_RADIUS = 75
 ## how fast velocity can change while chasing food/coins (normal is ACCEL)
-const CHASE_ACCEL = 600
+const CHASE_ACCEL = 300
 ## inside this distance to a pickup the fish dashes (speed * data.dash_mult)
-const DASH_RANGE = 120
+const DASH_RANGE = 60
 ## seconds before a fish can dash again
 const DASH_COOLDOWN = 3.0
 ## how fast the fish slows down when it's going faster than it wants (after a dash), stronger than ACCEL
-const BRAKE_ACCEL = 900
+const BRAKE_ACCEL = 450
 ## how much speed is kept right after a bite (0.35 = keeps 35%), so the fish stops at the food instead of flying past
 const BITE_SLOWDOWN = 0.35
 ## at or above this hunger the fish is full and ignores food (still grabs coins)
@@ -94,6 +98,9 @@ func _ready() -> void:
 	coin_timer = data.coin_interval * randf_range(0.3, 1.0)
 	go_right = randf() < 0.5
 	start_trip()
+	## pass the built-in Area2D hover signals on as our own, with the fish attached
+	mouse_entered.connect(func(): hovered.emit(self))
+	mouse_exited.connect(func(): unhovered.emit(self))
 
 ## decides the state, lets that state set dest, then moves (looks are handled by fish_visuals.gd on the Sprite2D)
 func _process(delta: float) -> void:
@@ -201,7 +208,7 @@ func follow() -> void:
 
 ## when arrived: sometimes rest for a bit, otherwise start the next trip
 func wander() -> void:
-	if global_position.distance_to(dest) < 10:
+	if global_position.distance_to(dest) < 5:
 		if randf() < IDLE_CHANCE:
 			state = State.IDLE
 			state_timer = randf_range(IDLE_TIME_MIN, IDLE_TIME_MAX)
@@ -248,7 +255,7 @@ func find_school() -> Array:
 		if fish.data == data and fish != self:
 			mates.append(fish)
 	return mates
-	
+		
 ## first fish of this species in the tank (can be itself)
 func get_leader() -> Area2D:
 	for fish in get_parent().get_children():
@@ -258,7 +265,7 @@ func get_leader() -> Area2D:
 
 ## next dest: x in the left or right third (alternating), y within MAX_Y_CHANGE of the fish
 func pick_next_dest() -> Vector2:
-	var rect = water.grow(-60)
+	var rect = water.grow(-30)
 	var third = rect.size.x / 3.0
 	
 	var x
@@ -334,3 +341,13 @@ func find_closest_pickup() -> Pickup:
 			closest = item
 			closest_dist = dist
 	return closest
+
+
+func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		clicked.emit(self)
+
+
+## turns the white selection outline on/off (each fish has its own copy of the outline material)
+func set_outline(on: bool) -> void:
+	sprite.material.set_shader_parameter("enabled", on)

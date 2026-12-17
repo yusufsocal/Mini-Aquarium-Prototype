@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var coins_label = %CoinLabel
 @onready var gems_label = %GemLabel
 @onready var debug_label = %DebugLabel
+@onready var fish_ui = $FishUI
 
 ## TEMPORARY test speeds the Q key cycles through (Engine.time_scale)
 const TIME_SPEEDS = [1.0, 2.0, 5.0, 10.0]
@@ -28,13 +29,33 @@ func _ready() -> void:
 func place_item(item):
 	close_shop()
 	start_placing.emit(item)
-	
 
+
+## a fish was clicked: open its panel and keep it open (pinned)
+func show_fish_ui(fish):
+	fish_ui.pin(fish)
+
+
+## mouse is over a fish: show its panel as a preview (does nothing if a panel is pinned)
+func preview_fish_ui(fish):
+	fish_ui.preview(fish)
+
+
+## mouse left a fish: close the preview (does nothing if a panel is pinned)
+func end_fish_preview(fish):
+	fish_ui.end_preview(fish)
 
 # Closes the shop on the close_hud key (Escape) while it is open. Also handles the test keys (S shop, Q speed).
 func _unhandled_input(event: InputEvent) -> void:
 	if shop.visible and event.is_action_pressed("close_hud"):
 		close_shop()
+	## Escape closes the fish panel (after the shop, so Escape closes the shop first)
+	elif fish_ui.visible and event.is_action_pressed("close_hud"):
+		fish_ui.hide_panel()
+	## clicking anywhere in the tank closes the fish panel. clicking a fish reopens it right after
+	## (fish clicks are handled after this), clicks on UI never get here
+	elif fish_ui.visible and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		fish_ui.hide_panel()
 	## TEMPORARY test keys
 	elif event.is_action_pressed("toggle_shop"):
 		shop_pressed()

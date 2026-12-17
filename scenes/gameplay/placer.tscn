@@ -7,4 +7,4 @@ script = ExtResource("1_g875r")
 
 [node name="Ghost" type="Sprite2D" parent="." unique_id=1179585724]
 modulate = Color(1, 1, 1, 0.4509804)
-scale = Vector2(4, 4)
+scale = Vector2(2, 2)

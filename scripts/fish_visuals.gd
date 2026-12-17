@@ -4,15 +4,15 @@ extends Sprite2D
 ## only reads velocity/data from the fish, never moves the fish itself
 
 ## sprite scale
-const SIZE = 4
+const SIZE = 2
 ## how fast the fish turns around (scale units per second)
-const TURN_SPEED = 25
+const TURN_SPEED = 12.5
 ## seconds after a turn before the fish is allowed to turn again (stops rapid flip-flopping)
 const TURN_COOLDOWN = 0.8
 ## how many times per second-ish the fish bobs (radians per second)
 const BOB_FREQ = 6.0
 ## how far the sprite bobs (pixels) at full speed
-const BOB_AMOUNT = 6.0
+const BOB_AMOUNT = 3.0
 ## max nose up/down tilt in radians (0.35 = about 20 degrees)
 const MAX_TILT = 0.35
 ## how fast the tilt follows the movement
@@ -46,10 +46,10 @@ func turn(delta):
 	## only pick a new side when clearly moving left or right (no flicker when going straight up/down)
 	turn_cooldown -= delta
 	if turn_cooldown <= 0:
-		if fish.velocity.x < -5 and facing != SIZE:
+		if fish.velocity.x < -2.5 and facing != SIZE:
 			facing = SIZE
 			turn_cooldown = TURN_COOLDOWN
-		elif fish.velocity.x > 5 and facing != -SIZE:
+		elif fish.velocity.x > 2.5 and facing != -SIZE:
 			facing = -SIZE
 			turn_cooldown = TURN_COOLDOWN
 	
