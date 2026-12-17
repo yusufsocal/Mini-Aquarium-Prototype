@@ -117,7 +117,7 @@ sources/0 = SubResource("TileSetAtlasSource_134hh")
 
 [node name="Freshwater Tank" unique_id=1890174720 instance=ExtResource("1_base")]
 
-[node name="ReferenceRect" parent="." index="0" unique_id=1377584853]
+[node name="WaterRect" parent="." index="0" unique_id=1377584853]
 offset_left = -623.0
 offset_top = -631.0
 offset_right = 658.0

@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://bwdd4hjs7dkt2"]
 
 [ext_resource type="Script" uid="uid://sx2yqcrdpayw" path="res://scripts/fish.gd" id="1_n6yr6"]
-[ext_resource type="Script" path="res://scripts/fish_visuals.gd" id="2_vis"]
+[ext_resource type="Script" uid="uid://c6n3ccyt0x56d" path="res://scripts/fish_visuals.gd" id="2_vis"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8g0i4"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_mouth"]
+radius = 6.0
+
 [node name="Fish" type="Area2D" unique_id=1169933082]
+collision_mask = 0
 script = ExtResource("1_n6yr6")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=856754044]
@@ -14,3 +18,12 @@ script = ExtResource("2_vis")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1027555967]
 shape = SubResource("RectangleShape2D_8g0i4")
+
+[node name="Mouth" type="Area2D" parent="." unique_id=1450239871]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mouth" unique_id=301847562]
+shape = SubResource("CircleShape2D_mouth")

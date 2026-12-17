@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="FishData" format=3]
+[gd_resource type="Resource" script_class="FishData" format=3 uid="uid://e07bgbmtjrqf"]
 
 [ext_resource type="Texture2D" uid="uid://b243ocjc15wbw" path="res://assets/Tetra_Glo2.png" id="1_icon"]
 [ext_resource type="Script" uid="uid://by5wntncktl0q" path="res://scripts/fish_data.gd" id="2_script"]
@@ -9,5 +9,9 @@ price = 30
 icon = ExtResource("1_icon")
 display_name = "Blue Tetra"
 speed = 120.0
+dash_mult = 2.8
+mouth_offset = Vector2(-4.5, 0.5)
+hunger_drain = 3.0
+coin_value = 3
 schools = true
 metadata/_custom_type_script = "uid://by5wntncktl0q"

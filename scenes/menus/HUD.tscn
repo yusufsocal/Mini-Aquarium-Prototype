@@ -13,6 +13,7 @@ script = ExtResource("1_hxeqs")
 
 [node name="black dim" type="ColorRect" parent="." unique_id=279455284]
 unique_name_in_owner = true
+visible = false
 texture_filter = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,6 +23,23 @@ grow_vertical = 2
 focus_mode = 1
 color = Color(0, 0, 0, 0.6117647)
 metadata/_edit_use_anchors_ = true
+
+[node name="DebugLabel" type="Label" parent="." unique_id=1938475620]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 100.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.9, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.23137255, 0.16470589, 0.16470589, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 2
+text = "test keys"
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1774210282]
 custom_minimum_size = Vector2(50, 0)
@@ -85,7 +103,7 @@ text = "0"
 
 [node name="Shop" parent="MarginContainer/HBoxContainer" unique_id=718007020 instance=ExtResource("2_sf33l")]
 unique_name_in_owner = true
-visible = true
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 

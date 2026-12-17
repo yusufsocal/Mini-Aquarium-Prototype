@@ -7,6 +7,8 @@ extends Sprite2D
 const SIZE = 4
 ## how fast the fish turns around (scale units per second)
 const TURN_SPEED = 25
+## seconds after a turn before the fish is allowed to turn again (stops rapid flip-flopping)
+const TURN_COOLDOWN = 0.8
 ## how many times per second-ish the fish bobs (radians per second)
 const BOB_FREQ = 6.0
 ## how far the sprite bobs (pixels) at full speed
@@ -18,6 +20,8 @@ const TILT_SPEED = 4.0
 
 ## the scale.x the fish is turning toward (SIZE = facing left, -SIZE = facing right)
 var facing: float = SIZE
+## counts down after a turn, can only turn again when it's 0 or less
+var turn_cooldown := 0.0
 ## time counter that drives the bob wave
 var time := 0.0
 ## random start point of the wave so fish don't bob in sync
@@ -40,12 +44,21 @@ func _process(delta: float) -> void:
 ## squashes scale.x toward SIZE or -SIZE so the fish looks like it turns around
 func turn(delta):
 	## only pick a new side when clearly moving left or right (no flicker when going straight up/down)
-	if fish.velocity.x < -5:
-		facing = SIZE
-	elif fish.velocity.x > 5:
-		facing = -SIZE
+	turn_cooldown -= delta
+	if turn_cooldown <= 0:
+		if fish.velocity.x < -5 and facing != SIZE:
+			facing = SIZE
+			turn_cooldown = TURN_COOLDOWN
+		elif fish.velocity.x > 5 and facing != -SIZE:
+			facing = -SIZE
+			turn_cooldown = TURN_COOLDOWN
 	
 	scale.x = move_toward(scale.x, facing, TURN_SPEED * delta)
+	
+	## mirror the mouth and body with the turn. they sit on the fish (not this sprite) so they never squash to 0 width
+	var flip = scale.x / SIZE  ## 1 = facing left, -1 = facing right, in between while turning
+	fish.mouth.position = Vector2(fish.data.mouth_offset.x * SIZE * flip, fish.data.mouth_offset.y * SIZE)
+	fish.body_shape.position.x = fish.body_offset_x * flip
 
 
 ## bob and tilt, only moves/rotates the sprite, never the fish itself

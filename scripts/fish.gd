@@ -1,5 +1,7 @@
 extends Area2D
 
+signal coin_dropped(value)
+
 ## to slow down when you are near dest
 const SLOW_RADIUS = 80
 const ACCEL = 250
@@ -9,6 +11,34 @@ const SEP_RADIUS = 50
 const FOLLOW_RADIUS = 100
 ## max distance up or down a new dest can be from the fish
 const MAX_Y_CHANGE = 200.0
+## radius for checking food and coins
+const DETECT_RADIUS = 150
+## how fast velocity can change while chasing food/coins (normal is ACCEL)
+const CHASE_ACCEL = 600
+## inside this distance to a pickup the fish dashes (speed * data.dash_mult)
+const DASH_RANGE = 120
+## seconds before a fish can dash again
+const DASH_COOLDOWN = 3.0
+## how fast the fish slows down when it's going faster than it wants (after a dash), stronger than ACCEL
+const BRAKE_ACCEL = 900
+## how much speed is kept right after a bite (0.35 = keeps 35%), so the fish stops at the food instead of flying past
+const BITE_SLOWDOWN = 0.35
+## at or above this hunger the fish is full and ignores food (still grabs coins)
+const FULL_AT = 90.0
+## below this hunger the fish stops making coins
+const COIN_HUNGER_MIN = 20.0
+## chance to rest for a bit after reaching a wander dest
+const IDLE_CHANCE = 0.3
+## how long a rest lasts (random between these, seconds)
+const IDLE_TIME_MIN = 1.0
+const IDLE_TIME_MAX = 3.0
+## slowest a wander trip can be, as a part of data.speed (fastest is 1.0)
+const TRIP_SPEED_MIN = 0.6
+
+## what the fish is doing right now
+## WANDER: swimming between random dests, FOLLOW: following its school leader
+## CHASE: going for food/coin, IDLE: resting at a dest
+enum State { WANDER, FOLLOW, CHASE, IDLE }
 
 ## These 2 are set by the aquarium.gd when a new fish is created
 ## data is just data, water is where the fish is allowed to swim to
@@ -24,28 +54,165 @@ var velocity := Vector2.ZERO
 ## first fish of this species in the tank, updated every frame in _process
 var leader
 
+## how full the fish is, 100 = full, 0 = starving. drains by data.hunger_drain per minute
+var hunger := 80.0
+
+## counts down to the next coin, restarts at data.coin_interval after a coin is made
+var coin_timer := 0.0
+## true when the timer hit 0 but the fish was too hungry, the coin comes as soon as hunger is above COIN_HUNGER_MIN again
+var coin_ready := false
+
+## current state, see the State enum
+var state := State.WANDER
+## counts down for timed states (IDLE)
+var state_timer := 0.0
+## the pickup being chased in CHASE
+var target: Pickup = null
+## random speed for the current wander trip (part of data.speed), followers copy their leader's
+var trip_speed := 1.0
+## true once the dash kick happened for the current chase, so it only kicks once
+var dashing := false
+## counts down after a dash, can only dash again when it's 0 or less
+var dash_cooldown := 0.0
+
 ## which side the next dest is on (true = right third, false = left third)
 var go_right := false
 
 @onready var sprite = %Sprite2D
+## small area at the front of the fish, eats/collects pickups it touches (only sees the pickups layer)
+@onready var mouth = %Mouth
+@onready var body_shape = $CollisionShape2D
+
+## body x offset when facing left, fish_visuals.gd mirrors it when the fish turns
+var body_offset_x := 0.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	sprite.texture = data.icon
+	fit_body_shape()
+	## random first wait so new fish don't all drop at the same time
+	coin_timer = data.coin_interval * randf_range(0.3, 1.0)
 	go_right = randf() < 0.5
-	dest = pick_next_dest()
+	start_trip()
 
-## picks a new dest when arrived, then moves (looks are handled by fish_visuals.gd on the Sprite2D)
+## decides the state, lets that state set dest, then moves (looks are handled by fish_visuals.gd on the Sprite2D)
 func _process(delta: float) -> void:
 	leader = get_leader()
-	if data.schools and leader != self:
-		if global_position.distance_to(leader.global_position) < FOLLOW_RADIUS:
-			dest = leader.dest
+	drain_hunger(delta)
+	tick_coin_timer(delta)
+	update_state(delta)
+	match state:
+		State.CHASE:
+			chase()
+		State.FOLLOW:
+			follow()
+		State.WANDER:
+			wander()
+		## IDLE just waits for its timer
+	move(delta)
+
+
+## picks the state for this frame. order matters: food/coins > school > idle > wander
+func update_state(delta) -> void:
+	state_timer -= delta
+	dash_cooldown -= delta
+	
+	## the dash kick is per chase, so reset it whenever the fish isn't chasing
+	if state != State.CHASE:
+		dashing = false
+	
+	target = find_closest_pickup()
+	if target != null:
+		state = State.CHASE
+		return
+	
+	if is_follower():
+		state = State.FOLLOW
+		return
+	
+	## resting until the timer runs out (but food above still wakes it up)
+	if state == State.IDLE and state_timer > 0:
+		return
+	
+	## coming back from another state: start a fresh trip instead of finishing an old dest
+	if state != State.WANDER:
+		start_trip()
+	state = State.WANDER
+
+
+## makes the body collision fit the visible pixels of this fish's sprite (each fish has its own shape)
+func fit_body_shape() -> void:
+	var used = data.icon.get_image().get_used_rect()
+	var s = sprite.scale.y
+	var shape = RectangleShape2D.new()
+	shape.size = Vector2(used.size) * s
+	body_shape.shape = shape
+	body_shape.position = (Vector2(used.position) + Vector2(used.size) / 2 - data.icon.get_size() / 2) * s
+	body_offset_x = body_shape.position.x
+
+
+## lowers hunger over time (hunger_drain is per minute, delta is seconds, so / 60)
+func drain_hunger(delta) -> void:
+	hunger = max(hunger - data.hunger_drain / 60.0 * delta, 0.0)
+
+
+## counts down to 0, then the coin is ready. it drops once the fish isn't too hungry, then the timer restarts
+func tick_coin_timer(delta) -> void:
+	if not coin_ready:
+		coin_timer -= delta
+		if coin_timer <= 0:
+			coin_timer = 0
+			coin_ready = true
+	
+	if coin_ready and hunger > COIN_HUNGER_MIN:
+		coin_ready = false
+		coin_timer = data.coin_interval
+		coin_dropped.emit(data.coin_value)
+
+## called by food when eaten, fills hunger up (never above 100)
+func feed(amount: float) -> void:
+	hunger = min(hunger + amount, 100.0)
+
+
+## true if this fish swims in a school and isn't the leader
+func is_follower() -> bool:
+	return data.schools and leader != self
+
+
+## swim so the mouth (not the center) reaches the target, collect it when the mouth touches it
+func chase() -> void:
+	dest = target.global_position - mouth.position
+	if mouth.overlaps_area(target):
+		## only a food bite stops the fish, coins are just grabbed on the way
+		if target.is_in_group("food"):
+			velocity *= BITE_SLOWDOWN
+		dashing = false
+		target.collect(self)
+		target = null
+
+
+## close to the leader: go where the leader goes. far away: catch up to the leader first
+func follow() -> void:
+	if global_position.distance_to(leader.global_position) < FOLLOW_RADIUS:
+		dest = leader.dest
+	else:
+		dest = leader.global_position
+
+
+## when arrived: sometimes rest for a bit, otherwise start the next trip
+func wander() -> void:
+	if global_position.distance_to(dest) < 10:
+		if randf() < IDLE_CHANCE:
+			state = State.IDLE
+			state_timer = randf_range(IDLE_TIME_MIN, IDLE_TIME_MAX)
 		else:
-			dest = leader.global_position
-	elif global_position.distance_to(dest) < 10:
-		dest = pick_next_dest()
-	wander(delta)
+			start_trip()
+
+
+## new wander dest with a new random speed
+func start_trip() -> void:
+	dest = pick_next_dest()
+	trip_speed = randf_range(TRIP_SPEED_MIN, 1.0)
 
 ## push away from school mates that are closer than SEP_RADIUS
 func get_separation() -> Vector2:
@@ -106,19 +273,64 @@ func pick_next_dest() -> Vector2:
 	
 	return Vector2(x, y)
 
-## steers velocity toward dest and moves the fish
-func wander(delta):
-	var dir = (dest - global_position).normalized()
-	var distance = global_position.distance_to(dest)
+## steers velocity toward dest and moves the fish. speed/accel depend on the state
+func move(delta) -> void:
+	var to_dest = dest - global_position
+	var distance = to_dest.length()
+	var dir = to_dest.normalized()
 	
-	## full speed far away, slows down inside SLOW_RADIUS
-	var speed = data.speed
-	if distance < SLOW_RADIUS:
-		speed = data.speed * (distance / SLOW_RADIUS)
+	var speed = data.speed * trip_speed
+	var accel = ACCEL
+	match state:
+		State.CHASE:
+			## reacts faster, and dashes when close
+			accel = CHASE_ACCEL
+			speed = data.speed
+			## only dash at food (not coins): if already dashing, or if in range and the cooldown is over
+			var is_food = target != null and target.is_in_group("food")
+			if is_food and distance < DASH_RANGE and (dashing or dash_cooldown <= 0):
+				speed = data.speed * data.dash_mult
+				## instant kick to dash speed the first frame in range (skips the smooth speed-up)
+				if not dashing:
+					dashing = true
+					velocity = dir * speed
+					dash_cooldown = DASH_COOLDOWN
+		State.FOLLOW:
+			## same pace as the leader when close (keeps the school together), full speed to catch up
+			if global_position.distance_to(leader.global_position) < FOLLOW_RADIUS:
+				speed = data.speed * leader.trip_speed
+			else:
+				speed = data.speed
+		State.IDLE:
+			speed = 0
+	
+	## full speed far away, slows down inside SLOW_RADIUS. never while chasing so it dashes straight in
+	if state != State.CHASE and distance < SLOW_RADIUS:
+		speed *= distance / SLOW_RADIUS
 	
 	var desired = dir * speed
-	if data.schools and self != leader:
+	if is_follower():
 		desired += get_separation() * data.speed
 	
-	velocity = velocity.move_toward(desired, ACCEL * delta)
+	## going faster than wanted (e.g. right after a dash): brake hard instead of gliding for ages
+	if velocity.length() > desired.length():
+		accel = max(accel, BRAKE_ACCEL)
+	
+	velocity = velocity.move_toward(desired, accel * delta)
 	global_position += velocity * delta
+
+## checks for coins/foods in the radius DETECT_RADIUS
+func find_closest_pickup() -> Pickup:
+	var closest = null
+	var closest_dist = DETECT_RADIUS
+	for item in get_tree().get_nodes_in_group("food") + get_tree().get_nodes_in_group("coin"):
+		if item.collected:
+			continue
+		## full fish don't go for food, only coins
+		if item.is_in_group("food") and hunger >= FULL_AT:
+			continue
+		var dist = global_position.distance_to(item.global_position)
+		if closest_dist > dist:
+			closest = item
+			closest_dist = dist
+	return closest

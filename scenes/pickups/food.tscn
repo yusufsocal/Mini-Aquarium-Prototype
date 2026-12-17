@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://db6iusxq8sf4f"]
+
+[ext_resource type="PackedScene" uid="uid://fms2vs12s1sc" path="res://scenes/pickups/pickup.tscn" id="1_6pwda"]
+[ext_resource type="Texture2D" uid="uid://b6fq51nvq1dba" path="res://assets/food_pellet.png" id="2_is5vn"]
+[ext_resource type="Script" uid="uid://4isvwe0yxo4o" path="res://scripts/food.gd" id="3_food"]
+
+[node name="Food" unique_id=683798073 groups=["food"] instance=ExtResource("1_6pwda")]
+script = ExtResource("3_food")
+sink_speed = 40.0
+
+[node name="Sprite2D" parent="." index="0" unique_id=981074639]
+scale = Vector2(4, 4)
+texture = ExtResource("2_is5vn")

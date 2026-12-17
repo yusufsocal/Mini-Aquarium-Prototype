@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="FishData" format=3]
+[gd_resource type="Resource" script_class="FishData" format=3 uid="uid://cqncy2ekncc4l"]
 
 [ext_resource type="Texture2D" uid="uid://f43yr8to0t3l" path="res://assets/Axolotl.png" id="1_icon"]
 [ext_resource type="Script" uid="uid://by5wntncktl0q" path="res://scripts/fish_data.gd" id="2_script"]
@@ -9,4 +9,9 @@ price = 150
 icon = ExtResource("1_icon")
 display_name = "Axolotl"
 speed = 30.0
+dash_mult = 1.8
+mouth_offset = Vector2(-6.5, 0.5)
+hunger_drain = 1.5
+coin_value = 20
+coin_interval = 60.0
 metadata/_custom_type_script = "uid://by5wntncktl0q"

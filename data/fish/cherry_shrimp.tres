@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="FishData" format=3]
+[gd_resource type="Resource" script_class="FishData" format=3 uid="uid://c8xr1tqqm5x4j"]
 
 [ext_resource type="Texture2D" uid="uid://dspj7pc6yaqcn" path="res://assets/shrimp.png" id="1_icon"]
 [ext_resource type="Script" uid="uid://by5wntncktl0q" path="res://scripts/fish_data.gd" id="2_script"]
@@ -9,4 +9,9 @@ price = 40
 icon = ExtResource("1_icon")
 display_name = "Cherry Shrimp"
 speed = 40.0
+dash_mult = 2.0
+mouth_offset = Vector2(-6.5, 1)
+hunger_drain = 1.5
+coin_value = 4
+coin_interval = 40.0
 metadata/_custom_type_script = "uid://by5wntncktl0q"

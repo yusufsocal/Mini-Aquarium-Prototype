@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="FishData" format=3]
+[gd_resource type="Resource" script_class="FishData" format=3 uid="uid://dl3f7mvoy0rrl"]
 
 [ext_resource type="Texture2D" uid="uid://b83tofcrd3g16" path="res://assets/Angelfish2.png" id="1_icon"]
 [ext_resource type="Script" uid="uid://by5wntncktl0q" path="res://scripts/fish_data.gd" id="2_script"]
@@ -9,4 +9,9 @@ price = 90
 icon = ExtResource("1_icon")
 display_name = "Golden Angel"
 speed = 70.0
+dash_mult = 2.2
+mouth_offset = Vector2(-5, 0)
+hunger_drain = 2.0
+coin_value = 12
+coin_interval = 45.0
 metadata/_custom_type_script = "uid://by5wntncktl0q"

@@ -7,7 +7,7 @@
 [node name="Aquarium" type="Node2D" unique_id=387177122]
 script = ExtResource("1_w1cbd")
 
-[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1377584853]
+[node name="WaterRect" type="ReferenceRect" parent="." unique_id=1377584853]
 offset_left = -621.0
 offset_top = -634.0
 offset_right = 656.0
@@ -27,3 +27,7 @@ zoom = Vector2(0.5, 0.5)
 
 [node name="Hud" parent="." unique_id=1391199159 instance=ExtResource("2_q1so2")]
 layer = 2
+
+[node name="Food" type="Node2D" parent="." unique_id=1847362915]
+
+[node name="Coins" type="Node2D" parent="." unique_id=962847153]
