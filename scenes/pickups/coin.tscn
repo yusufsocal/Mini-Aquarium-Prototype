@@ -5,14 +5,14 @@
 [ext_resource type="Texture2D" uid="uid://cfswfpq3b672l" path="res://assets/coin_spin.png" id="3_coin"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_coin"]
-radius = 7.5
+radius = 8.0
 
 [node name="Coin" unique_id=683798073 groups=["coin"] instance=ExtResource("1_82xxr")]
 script = ExtResource("2_coin")
 value = 1
 
 [node name="Sprite2D" parent="." index="0" unique_id=981074639]
-scale = Vector2(1.5, 1.5)
+scale = Vector2(1, 1)
 texture = ExtResource("3_coin")
 hframes = 12
 
